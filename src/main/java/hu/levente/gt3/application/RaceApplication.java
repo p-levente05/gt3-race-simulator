@@ -80,6 +80,22 @@ public class RaceApplication {
         System.out.println("=== Vegeredmeny ===");
 
         RaceEntry winner = findWinner(results);
+
+        if (winner == null) {
+            for (RaceEntry entry : results) {
+                System.out.printf(
+                        "DNF | %s | %s | Teljesitett korok: %d%n",
+                        entry.getTeam().getName(),
+                        entry.getTeam().getDriver().getName(),
+                        entry.getCompletedLaps()
+                );
+            }
+
+            System.out.println();
+            System.out.println("Minden auto kiesett, nincs gyoztes.");
+            return;
+        }
+
         int position = 1;
 
         for (RaceEntry entry : results) {
@@ -107,16 +123,8 @@ public class RaceApplication {
         }
 
         System.out.println();
-
-        if (winner == null) {
-            System.out.println("Minden auto kiesett, nincs gyoztes.");
-        } else {
-            System.out.println(
-                    "Gyoztes: " + winner.getTeam().getName()
-            );
-        }
+        System.out.println("Gyoztes: " + winner.getTeam().getName());
     }
-
     private RaceEntry findWinner(List<RaceEntry> results) {
         for (RaceEntry entry : results) {
             if (!entry.isRetired()) {
