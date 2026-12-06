@@ -144,6 +144,10 @@ Ha minden autó kiesik, a program megjeleníti a kiesőket, és nem hirdet győz
 
 ## Objektumorientált felépítés
 
+Az osztálydiagramok a [UML-dokumentációban](docs/uml.md) tekinthetők meg.
+
+A diagramok az adatmodellt, az alkalmazásindítást, valamint a szimuláció és a Strategy minta kapcsolatait mutatják be. A dokumentum szerkeszthető Mermaid-forrást tartalmaz, amelyet a GitHub diagramként jelenít meg.
+
 ### Főbb típusok
 
 | Típus | Felelősség |
@@ -182,13 +186,15 @@ Egy `Team` egy `Driver` és egy `Car` objektumra hivatkozik.
 
 Minden futamhoz új `RaceEntry` objektumok készülnek. Így az előző verseny összideje, sérülése és kiesése nem kerül át a következő futamra.
 
+A `RaceSimulator` saját `IncidentService` példányt hoz létre és tárol, amely a balesetek következményeit alkalmazza a nevezésekre.
+
 ### Felelősségek szétválasztása
 
 A `Main` kizárólag az alkalmazást indítja el:
 
 ```java
 public static void main(String[] args) {
-    new RaceApplication().run();
+  new RaceApplication().run();
 }
 ```
 
@@ -224,6 +230,8 @@ A szimulátor az interfészen keresztül hívja a köridőszámítást. A konkr�
 
 Ez az interfészalapú absztrakciót és a futásidejű polimorfizmust is bemutatja.
 
+A minta kapcsolatai a [UML-dokumentáció](docs/uml.md) harmadik diagramján is láthatók.
+
 ## Csomagok
 
 | Csomag | Tartalom |
@@ -235,6 +243,10 @@ Ez az interfészalapú absztrakciót és a futásidejű polimorfizmust is bemuta
 | `hu.levente.gt3.service` | A verseny és a balesetek működése. |
 | `hu.levente.gt3.strategy` | Köridőszámítási stratégiák. |
 
+## Dokumentáció
+
+- [UML-osztálydiagramok és a kapcsolatok magyarázata](docs/uml.md)
+
 ## Jelenlegi korlátok
 
 - Nincs interaktív menü; a futam automatikusan indul, a körszám és az alapadatok a forráskódban módosíthatók.
@@ -242,7 +254,7 @@ Ez az interfészalapú absztrakciót és a futásidejű polimorfizmust is bemuta
 - Nincs fájlos mentés és visszatöltés.
 - Nincsenek automatizált JUnit-tesztek.
 - Nincs saját kivételosztály; a validáció beépített kivételeket használ.
-- Az UML-diagram és a külön user story dokumentáció még nem készült el.
+- A külön user story dokumentáció még nem készült el.
 - Az autó megbízhatósága tárolt adat, de egyelőre nem befolyásolja a futamot.
 - Az ütközéseket a program a körök végén ellenőrzi, ezért a baleset köre teljesített körként szerepel.
 - Nincsenek boxkiállások, gumistratégiák, lekörözések vagy biztonsági autó.
