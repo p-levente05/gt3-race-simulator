@@ -4,8 +4,9 @@ public class Track {
 
     private final String name;
     private final double baseLapTime;
+    private final double rainProbability;
 
-    public Track(String name, double baseLapTime) {
+    public Track(String name, double baseLapTime, double rainProbability) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException(
                     "A palya neve nem lehet ures."
@@ -18,8 +19,17 @@ public class Track {
             );
         }
 
+        if (!Double.isFinite(rainProbability)
+                || rainProbability < 0
+                || rainProbability > 1) {
+            throw new IllegalArgumentException(
+                    "Az eso valoszinusegenek 0 es 1 kozott kell lennie."
+            );
+        }
+
         this.name = name.strip();
         this.baseLapTime = baseLapTime;
+        this.rainProbability = rainProbability;
     }
 
     public String getName() {
@@ -28,5 +38,9 @@ public class Track {
 
     public double getBaseLapTime() {
         return baseLapTime;
+    }
+
+    public double getRainProbability() {
+        return rainProbability;
     }
 }
